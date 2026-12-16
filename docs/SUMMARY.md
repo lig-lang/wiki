@@ -1,3 +1,3 @@
 # 目次
 
-* [はじめに](README.md)
+* [LIG Wiki](README.md)
