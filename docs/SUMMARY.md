@@ -6,7 +6,7 @@
   * [インストール手順](install/howtoinstall.md)
 
 * run
-  * [実行コマンド](run/comand.md)
+  * [実行コマンド](run/command.md)
 
 * syntax
   * [variable](syntax/variable.md)
