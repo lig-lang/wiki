@@ -1,0 +1,11 @@
+{
+  "name": "lig-wiki",
+  "private": true,
+  "scripts": {
+    "build": "honkit build docs _book",
+    "dev": "honkit serve docs _book"
+  },
+  "devDependencies": {
+    "honkit": "8.1.0"
+  }
+}
