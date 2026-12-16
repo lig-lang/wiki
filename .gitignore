@@ -157,5 +157,5 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 # HonKit and Vercel
-/_book/
+_book/
 /.vercel/

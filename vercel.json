@@ -1,4 +1,4 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "_book"
+  "outputDirectory": "docs/_book"
 }
