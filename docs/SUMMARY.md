@@ -3,10 +3,13 @@
 * [LIG Wiki](README.md)
 
 * install
-    * [インストール手順](install/howtoinstall.md)
+  * [インストール手順](install/howtoinstall.md)
 
-* sample
-    * [fizzbuzz](sample/fizzbuzz.md)
+* run
+  * [実行コマンド](run/comand.md)
 
 * syntax
-    * [variable](syntax/variable.md)
+  * [variable](syntax/variable.md)
+
+* sample
+  * [fizzbuzz](sample/fizzbuzz.md)
