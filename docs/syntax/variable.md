@@ -48,6 +48,7 @@ object Hero{
        hp = hp0
    public:
        num hp
+}
 
 // Hero はオブジェクト値
 ```
