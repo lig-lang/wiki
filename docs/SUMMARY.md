@@ -9,6 +9,7 @@
   * [実行コマンド](run/command.md)
 
 * syntax
+  * [基本](syntax/basic.md)
   * [variable](syntax/variable.md)
 
 * sample
