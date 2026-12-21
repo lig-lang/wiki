@@ -10,7 +10,9 @@
 
 * syntax
   * [基本](syntax/basic.md)
-  * [variable](syntax/variable.md)
+  * [値の種類](syntax/variable.md)
+  * [変数](syntax/variables.md)
+  * [制御構文](syntax/control.md)
 
 * sample
   * [fizzbuzz](sample/fizzbuzz.md)
