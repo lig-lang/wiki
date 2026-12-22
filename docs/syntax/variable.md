@@ -27,9 +27,9 @@
 
 ### 関数(func)
 ```lig
-function total(vec)
+function total(vec) as x
     temp = 0
-    for i in total
+    for i in x
         temp += i
     return temp
 
