@@ -14,5 +14,7 @@
   * [変数](syntax/variables.md)
   * [制御構文](syntax/control.md)
 
+* [組み込み関数](builtins.md)
+
 * sample
   * [fizzbuzz](sample/fizzbuzz.md)
