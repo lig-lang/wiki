@@ -4,7 +4,6 @@
 |---|---|
 | `matmat(a, b)` | 行列同士の積 |
 | `mean(v)` | 平均 |
-| `vsum(v)` | 旧コード向けの合計（新しいコードでは組み込みの `sum(v)` を使用） |
 | `argmax(v)` | 最大値が最初に現れる位置 |
 | `sigmoid(x)`, `softmax(scores)` | シグモイド関数, ソフトマックス関数 |
 | `binaryentropy(p)` | 確率pの二値エントロピー |
@@ -42,9 +41,6 @@ export function binaryentropy(num) as (p)
         return 0.0
     q = 1 - p
     return -(p * log(p) + q * log(q))
-
-export function vsum(*vec) as (values)
-    return sum(values)
 
 export function mean(*vec) as (values)
     return sum(values) / count(values)
