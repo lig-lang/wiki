@@ -155,6 +155,28 @@ print(b)  //["x": 9, "y": 2]
 
 `set`の`i`には, 位置の代わりに要素の名前を指定できます. 存在しない名前を指定するとErrorになります.
 
+<a id="keys"></a>
+
+### 名前付き要素の確認
+
+**次のリリースから使用できます. v0.7では使用できません.**
+
+| 関数 | 戻り値 | 説明 |
+|---|---|---|
+| `haskey(v, name)` | bool | ベクトルvに名前nameの要素があるか |
+| `veckeys(v)` | ベクトルの実体 | 名前付き要素の名前を順に並べたベクトル |
+
+```lig
+hero = & ["name": "Koji", 7, "hp": 100]
+print(haskey(hero, "hp"))  //true
+print(haskey(hero, "mp"))  //false
+
+names = & veckeys(hero)
+print(names)  //["name", "hp"]
+```
+
+`veckeys`の結果に, 名前のない要素は含まれません.
+
 ### 比較基準の指定
 
 `min`, `max`, `sort`には, `"key"`として関数を指定できます.
