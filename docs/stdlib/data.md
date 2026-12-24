@@ -6,7 +6,7 @@
 | `parsecsv(source)` | CSV形式の文字列を読み取ります. |
 | `readcsv(path)` | CSVファイルを読み取ります. |
 
-CSVの読み取りに成功した場合は`"value"`に行ごとのベクトルへのポインタが, 失敗した場合は`"reason"`に理由が入ります. 各欄は文字列です.
+CSVの読み取りに成功した場合は`"value"`に行ごとのベクトルへのポインタが, 失敗した場合は`"reason"`に理由が入ります. CSV の各セルは文字列です. `"ok"` は bool 型です.
 
 ## 使用例
 
@@ -23,20 +23,21 @@ else
 
 ## ソース
 
-以下をコピーし, `data.lig`として保存します. [テキストで開く](https://raw.githubusercontent.com/lig-lang/lig/32f84e02ee35e7a13f8ba30f1f193cefaf73f1ef/stdlib/data.lig)
+以下をコピーし, `data.lig`として保存します. [テキストで開く](https://raw.githubusercontent.com/lig-lang/lig/main/stdlib/data.lig)
 
 ```text
 export function shuffle(*vec, num) as (values, seedvalue)
     // Park–Miller with rejection sampling for a uniform index in each swap.
-    result = & [0 .. count(values) - 1]
-    for i in [0 .. count(values) - 1]
+    size = count(values)
+    result = & [0 .. size - 1]
+    for i in [0 .. size - 1]
         result[i] = values[i]
     space = 2147483646
     state = floor(seedvalue) % space
     if state < 0
         state += space
     state += 1
-    i = count(result) - 1
+    i = size - 1
     loop i > 0
         size = i + 1
         limit = space - space % size
@@ -65,27 +66,24 @@ export function parsecsv(str) as (source)
                 state = 2
             else
                 field += ch
+        elif ch == quote
+            if state == 2
+                field += quote
+            elif field != ""
+                return & ["ok": false, "reason": "unexpected quote in CSV field"]
+            state = 1
+        elif ch == "," or ch == "\n"
+            row = & append(row, field)
+            field = ""
+            state = 0
+            if ch == "\n"
+                rows[used] = row
+                used += 1
+                row = & []
+        elif state == 2
+            return & ["ok": false, "reason": "unexpected text after closing CSV quote"]
         else
-            if ch == quote
-                if state == 2
-                    field += quote
-                else
-                    if field != ""
-                        return & ["ok": false, "reason": "unexpected quote in CSV field"]
-                state = 1
-            else
-                if ch == "," or ch == "\n"
-                    row = & append(row, field)
-                    field = ""
-                    state = 0
-                    if ch == "\n"
-                        rows[used] = row
-                        used += 1
-                        row = & []
-                else
-                    if state == 2
-                        return & ["ok": false, "reason": "unexpected text after closing CSV quote"]
-                    field += ch
+            field += ch
     if state == 1
         return & ["ok": false, "reason": "unclosed CSV quote"]
     if state == 2 or field != "" or count(row) > 0
