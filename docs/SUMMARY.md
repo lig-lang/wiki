@@ -16,6 +16,7 @@
   * [オブジェクトとインスタンス](syntax/objects.md)
 
 * [組み込み関数](builtins.md)
+* [組み込み演算子](operators.md)
 
 * sample
   * [fizzbuzz](sample/fizzbuzz.md)
