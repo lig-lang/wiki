@@ -26,7 +26,7 @@
 
 ### 関数(func)
 ```lig
-function total(vec) as x
+function total(*vec) as (x)
     temp = 0
     for i in x
         temp += i
@@ -52,7 +52,7 @@ a = & [1, 2, 3]
 ### オブジェクト
 ```lig
 object Hero{
-   Hero(num) as (hp0)
+   function Hero(num) as (hp0)
        hp = hp0
    public:
        num hp
@@ -70,5 +70,5 @@ object Hero{
 インスタンスのポインタはインスタンス名を使って`*Hero`などと表されます.
 ```lig
 a = & Hero(100)
-//オブジェクトHeroから作られたインスタンスの値がaに代入されます。
+//オブジェクトHeroから作られたインスタンスを示すポインタがaに代入されます.
 ```
