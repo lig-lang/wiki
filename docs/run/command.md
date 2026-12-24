@@ -8,3 +8,18 @@
 | `lig --version` | インストールしたLIGのバージョンを表示します. |
 
 `--run`と`--compile`を使用する場合はCコンパイラが必要です.
+
+## プログラムに引数を渡す
+
+main.lig
+```lig
+a = & args()
+print(a[0])
+```
+
+```
+lig main.lig hello
+```
+
+ファイル名の後に続けた値は, 文字列として`args`で受け取れます. 上の例では`hello`を出力します.
+`--run`を使用する場合は`lig main.lig --run hello`のように, `--run`の後に記述します.
