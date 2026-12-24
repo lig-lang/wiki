@@ -13,7 +13,9 @@
   * [値の種類](syntax/variable.md)
   * [変数](syntax/variables.md)
   * [制御構文](syntax/control.md)
+  * [関数](syntax/functions.md)
   * [オブジェクトとインスタンス](syntax/objects.md)
+  * [インポート](syntax/import.md)
 
 * [組み込み関数](builtins.md)
 * [組み込み演算子](operators.md)
