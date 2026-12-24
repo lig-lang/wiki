@@ -53,6 +53,8 @@ print(tostr(1234.5, "digits": 2, "sep": ","))
 |---|---|---|
 | `abs(x)` | num | 絶対値 |
 | `sqrt(x)` | num | 平方根 |
+| `exp(x)` | num | eのx乗 |
+| `log(x)` | num | xの自然対数（xは正の数） |
 | `floor(x)` | num | x以下の最大の整数 |
 | `ceil(x)` | num | x以上の最小の整数 |
 | `round(x)` | num | xに最も近い整数 |
@@ -86,7 +88,7 @@ a, b, nには整数を指定します.
 | `endswith(s, t)` | bool | sがtで終わるか |
 | `find(s, t)` | num | sにおいてtが最初に現れる位置 |
 | `replace(s, a, b)` | str | sに含まれるaをすべてbに置換した文字列 |
-| `split(s, t)` | vec | sをtで分割したベクトル |
+| `split(s, t)` | ベクトルの実体 | sをtで分割したベクトル |
 | `join(v, t)` | str | vの各要素をtで連結した文字列 |
 | `upper(s)` | str | 大文字に変換した文字列 |
 | `lower(s)` | str | 小文字に変換した文字列 |
@@ -182,8 +184,8 @@ print(sum(a))  //6
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
-| `veccopy(v)` | vec | ベクトルをコピーします. |
-| `objcopy(p)` | インスタンス | インスタンスをコピーします. |
+| `veccopy(v)` | ベクトルの実体 | ベクトルをコピーします. |
+| `objcopy(p)` | インスタンスの実体 | インスタンスをコピーします. |
 
 ```lig
 a = & [1, 2, 3]
@@ -263,19 +265,21 @@ nには0以上255以下の整数を指定します.
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
-| `mlexp(x)` | num | eのx乗 |
-| `mllog(x)` | num | xの自然対数 |
-| `mldot(a, b)` | num | ベクトルの内積 |
-| `mlmatvec(m, v)` | vec | 行列とベクトルの積 |
+| `dot(a, b)` | num | ベクトルの内積（同じ要素数） |
+| `matvec(m, v)` | ベクトルの実体 | 行列とベクトルの積 |
 
 ```lig
 m = & [[1, 2], [3, 4]]
 v = & [5, 6]
 
-result = & mlmatvec(m, v)
+result = & matvec(m, v)
 
 print(result[0])  //17.0
 print(result[1])  //39.0
 ```
 
-行列は各行をベクトルとする二次元ベクトルで表します.
+行列は各行をベクトルとする二次元ベクトルで表します. 各行の要素数はvの要素数と一致させます.
+`dot` と `matvec` は数値を格納順に計算し, 結果の数値は実数です. `dot([], [])` は 0.0 を返します.
+4つの数学関数は位置引数で呼び出します.
+
+**v0.6 を使っている場合:** この4関数の新しい組み込み名は次期版で利用できます. v0.6 の組み込み名はそれぞれ `mlexp`, `mllog`, `mldot`, `mlmatvec` です. [v0.6 用 ml.lig](https://raw.githubusercontent.com/lig-lang/lig/v0.6/stdlib/ml.lig) では公開名のラッパーを提供しています.
