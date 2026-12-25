@@ -9,7 +9,7 @@ https://github.com/lig-lang/lig/releases
 ダウンロードした`.deb`ファイルのあるディレクトリで, 以下を実行します. ファイル名はダウンロードしたものに合わせます.
 
 ```
-sudo apt install ./lig_0.7.0_amd64.deb
+sudo apt install ./lig_0.8.0_amd64.deb
 ```
 
 ## コンパイルに必要なもの
