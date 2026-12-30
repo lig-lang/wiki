@@ -37,6 +37,33 @@ print("L" plus "IG")  //LIG
 
 演算子の位置が同じで引数の型の並びが異なる場合, 同じ名前の演算子を複数定義できます.
 
+## 組み込み演算子の拡張
+
+```
+object Point {
+    public:
+        num x
+
+        function Point(num) as (value)
+            x = value
+}
+
+operator (*Point) + (*Point) as (a, b)
+    return & Point(a.x + b.x)
+
+comparison (*Point) < (*Point) as (a, b)
+    return a.x < b.x
+
+p = & Point(1)
+q = & Point(2)
+r = p + q
+print(r.x)    //3
+print(p < q)  //true
+```
+
+`+`や`<`などの組み込み演算子を, 組み込みの演算がない型の組に対して定義できます. 優先順位は元の演算子と同じです.
+`==`と`!=`は定義しても使用されず, 常に組み込みの比較が行われます.
+
 ## 比較演算子
 
 ```

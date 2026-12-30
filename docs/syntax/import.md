@@ -25,6 +25,25 @@ print(diff(7, 2))  //5
 
 相対パスの基準は, `import`を記述したファイルのあるディレクトリです.
 
+### 名前が重複する場合
+
+rates.lig
+```lig
+export rate = 2
+```
+
+main.lig
+```lig
+import "rates.lig"
+
+print(rate)  //2
+rate = 3
+print(rate)  //3
+```
+
+インポートした名前と同じ名前を定義すると, 自分のファイルの定義が優先されます.
+読み込んだファイルの変数は変更されません.
+
 ## 複数のファイルの読み込み
 
 ```lig
