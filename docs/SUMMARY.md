@@ -27,6 +27,7 @@
 * [標準ライブラリ](stdlib/README.md)
   * [データ処理](stdlib/data.md)
   * [機械学習・行列演算](stdlib/ml.md)
+  * [端末のUI](stdlib/ui.md)
 
 * sample
   * [fizzbuzz](sample/fizzbuzz.md)
