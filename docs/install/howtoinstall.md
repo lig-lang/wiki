@@ -6,10 +6,10 @@ https://github.com/lig-lang/lig/releases
 
 ## Linux（Debian）
 
-ダウンロードした`.deb`ファイルのあるディレクトリで, 以下を実行します. ファイル名はダウンロードしたものに合わせます.
+ダウンロードした`.deb`ファイルのあるディレクトリで, 以下を実行します. `0.0.0`の部分は, ダウンロードしたファイルのバージョンに合わせます.
 
 ```
-sudo apt install ./lig_0.9.0_amd64.deb
+sudo apt install ./lig_0.0.0_amd64.deb
 ```
 
 ## コンパイルに必要なもの
